@@ -1,0 +1,35 @@
+# PostgreSQL demo dùng lâu dài để kiểm thử giao diện; độc lập với docker-compose.yml (chính)
+# và docker-compose.test.yml (test tự động). Không chứa mật khẩu: đặt biến khi chạy lệnh.
+#
+#   Set PORORO_DEMO_DB_PASSWORD privately before running Compose.
+#   docker compose -f docker-compose.demo.yml up -d --wait
+#
+# Không dùng "down -v" nếu muốn giữ dữ liệu demo.
+name: pororo-demo
+
+services:
+  demo_db:
+    image: pgvector/pgvector:0.8.7-pg17-bookworm
+    container_name: pororo_demo_db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: english_center_demo
+      POSTGRES_USER: english_demo
+      POSTGRES_PASSWORD: ${PORORO_DEMO_DB_PASSWORD:?Set PORORO_DEMO_DB_PASSWORD before starting the demo database}
+
+    ports:
+      - "127.0.0.1:5434:5432"
+
+    volumes:
+      - pororo_demo_pgdata:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U english_demo -d english_center_demo"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pororo_demo_pgdata:
+    name: pororo_demo_pgdata

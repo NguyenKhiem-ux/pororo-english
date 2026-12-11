@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pororo-sidebar: #A7D4DD;
+  --color-pororo-ink: #064B60;
+  --color-pororo-active: #087F90;
+  --color-pororo-hover: #D9F1F4;
+  --color-pororo-header: #EAF8FA;
+  --color-pororo-content: #F1FAFB;
+  --color-pororo-card: #FFFFFF;
+  --color-pororo-border: #C7E5EA;
+  --color-pororo-accent: #FFBF24;
+  --color-pororo-attendance-good: #22A06B;
+  --color-pororo-attendance-attention: #D69A26;
+  --color-pororo-attendance-warning: #DC6464;
+}
+
+/* Light mode cho Frontend kiem thu */
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: #f8fafc;
+  color: #111827;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+.dashboard-business > section {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.dashboard-business table {
+  border-color: #d5e7ea;
+}
+
+.dashboard-business th {
+  background: #eaf8fa;
+  color: #24485b;
+}
+
+input:not([type="checkbox"]),
+select,
+textarea {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #cbd5e1;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #64748b;
+}

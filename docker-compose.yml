@@ -1,0 +1,26 @@
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg17-bookworm
+    container_name: english_center_db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: english_center
+      POSTGRES_USER: english_app
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+
+    ports:
+      - "127.0.0.1:5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U english_app -d english_center"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:

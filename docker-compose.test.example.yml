@@ -1,0 +1,27 @@
+# Copy to docker-compose.test.yml on a new checkout only.
+# Supply PORORO_TEST_DB_PASSWORD privately; this file has no shared password.
+# Match TEST_DATABASE_URL to the password you chose. Never target the demo.
+name: pororo-test
+
+services:
+  test_db:
+    image: pgvector/pgvector:0.8.7-pg17-bookworm
+    container_name: pororo_test_db
+    restart: "no"
+    environment:
+      POSTGRES_DB: english_center_test
+      POSTGRES_USER: english_test
+      POSTGRES_PASSWORD: ${PORORO_TEST_DB_PASSWORD:?Supply a private test database password}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pororo_test_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U english_test -d english_center_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pororo_test_pgdata:
+    name: pororo_test_pgdata
